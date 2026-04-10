@@ -1,9 +1,5 @@
 # Advanced Blogging Platform
 
-A next-generation blogging platform built on the MERN stack with highly interactive, real-time social networking elements and an integrated AI toolkit.
-
-![image](https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop)
-
 ## ✨ Core Features
 - **🔥 Real-Time Live Readers:** Websocket integration tracks and displays active readers on any post instantly.
 - **🎙️ Hands-Free Dictation:** Write articles effortlessly using browser-native AI Speech-to-Text integration.
@@ -37,4 +33,20 @@ npm run dev
 ```
 
 ## 🌐 Production Deployment
-For deployment instructions (like setting up on Vercel or Render), please refer to the attached `Final_Report.pdf` or `Final_Report.md` document built into this repository.
+To successfully deploy this full-stack application to a production environment (such as Vercel, Render, or Heroku), follow these unified steps:
+**Phase 1: Backend Deployment (e.g., Render)
+**1. In your backend/server.js, ensure CORS relies on an array or allows the production frontend URL instead of just localhost:5173.
+2. Push your repository to GitHub.
+3. Create a new "Web Service" in Render and connect your repository. Set the Root Directory to backend.
+4. Build Command: npm install
+5. Start Command: node server.js
+6. Add all Environment Variables (MONGO_URI, JWT_SECRET, etc.) to the Render dashboard. Use a live MongoDB Atlas URI.
+7. Upon successful deployment, copy the provided backend production URL.
+**Phase 2: Frontend Deployment (e.g., Vercel)
+**1. In your frontend/src/utils/api.js, update the base API URL to point towards the production backend URL acquired in Phase 1 instead of
+http://localhost:5000/api.
+2. Similarly, update the Socket initialization in frontend/src/context/SocketContext.jsx to point to the production backend URL.
+3. Import the repository into Vercel.
+4. Set the Root Directory to frontend.
+5. Vercel will automatically detect Vite. The default build commands (npm run build) are correct.
+6. Deploy the application. Once finished, your platform is live
